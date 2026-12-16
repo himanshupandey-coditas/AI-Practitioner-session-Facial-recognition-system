@@ -7,6 +7,7 @@ This is an assignment for AI practitioner session.
 | File | Contents |
 | --- | --- |
 | [Product spec](docs/product-spec.md) | Summary, goals, flow diagrams, requirements, privacy, roadmap and risks |
+| [Module documents](docs/modules/README.md) | Nine independently buildable modules, their interfaces and build order |
 | [Reporting screens](screens/README.md) | Drive dashboard, gate monitor, entry log and exceptions, with sample data |
 | [Conversation export](conversation.txt) | The prompt and the steps Claude took |
 
