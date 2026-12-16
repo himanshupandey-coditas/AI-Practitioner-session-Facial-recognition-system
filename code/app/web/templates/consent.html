@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block body %}
+<section style="max-width:640px"><h1>Face entry consent</h1><p>Hello {{ person.name }} ({{ person.code }}).</p>
+<p><strong>Purpose:</strong> to open the office entrance for you by matching your face at the gate.</p>
+<p><strong>Retention:</strong> {% if person.type=='candidate' %}your face template is deleted within {{ hours }} hours after your interview day ends.{% else %}your face template is kept while you are an active employee and have given consent.{% endif %}</p>
+<p><strong>You do not have to agree.</strong> A guard can admit you after checking your {{ 'invite code or ' if person.type=='candidate' }}ID. You can withdraw consent here at any time.</p>
+<p><small>Notice version: {{ notice }}. Your current choice: <strong>{{ person.consent }}</strong>. Face template: {{ 'stored' if person.template else 'none' }}.</small></p>
+<form method="post"><input type="hidden" name="csrf_token" value="{{ csrf }}">
+{% if person.consent!='given' %}<button name="action" value="give">I agree</button><button name="action" value="refuse">I do not agree</button>{% else %}<button name="action" value="withdraw">Withdraw consent</button>{% endif %}</form>
+{% if problem %}<p><strong>{{ problem }}.</strong> Please send a new photo.</p>{% endif %}
+{% if person.consent=='given' and not person.template %}<form method="post"><input type="hidden" name="csrf_token" value="{{ csrf }}"><label>New photo (simulated) <select name="flag">{% for f in flags %}<option value="{{ f }}">{{ f.replace('_',' ') }}</option>{% endfor %}</select></label><button name="action" value="photo">Submit photo</button></form>{% endif %}
+{% if code %}<h2>Your invite code</h2>{{ qr|safe }}<p><code>{{ code }}</code></p>{% endif %}
+</section>
+{% endblock %}

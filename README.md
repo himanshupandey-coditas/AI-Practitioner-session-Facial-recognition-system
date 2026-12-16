@@ -10,6 +10,7 @@ This is an assignment for AI practitioner session.
 | [Module documents](docs/modules/README.md) | Nine independently buildable modules, their interfaces and build order |
 | [User stories](docs/user-stories/README.md) | Stories and acceptance criteria, one file per module |
 | [Test plans](docs/test-plans/README.md) | One test plan and test cases per module, traced to user stories |
+| [Code](code/README.md) | Demo application for all nine modules, with automated tests. Face recognition, gate and source systems are simulated |
 | [Reporting screens](screens/README.md) | Drive dashboard, gate monitor, entry log and exceptions, with sample data |
 | [Conversation export](conversation.txt) | The prompt and the steps Claude took |
 

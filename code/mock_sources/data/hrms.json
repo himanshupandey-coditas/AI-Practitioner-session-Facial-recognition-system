@@ -1,0 +1,142 @@
+[
+ {
+  "id": "E-0001",
+  "email": "employee01@example.com",
+  "name": "Demo Employee 01",
+  "status": "active",
+  "photo": "ok"
+ },
+ {
+  "id": "E-0002",
+  "email": "employee02@example.com",
+  "name": "Demo Employee 02",
+  "status": "active",
+  "photo": "ok"
+ },
+ {
+  "id": "E-0003",
+  "email": "employee03@example.com",
+  "name": "Demo Employee 03",
+  "status": "active",
+  "photo": "ok"
+ },
+ {
+  "id": "E-0004",
+  "email": "employee04@example.com",
+  "name": "Demo Employee 04",
+  "status": "active",
+  "photo": "ok"
+ },
+ {
+  "id": "E-0005",
+  "email": "employee05@example.com",
+  "name": "Demo Employee 05",
+  "status": "active",
+  "photo": "ok"
+ },
+ {
+  "id": "E-0006",
+  "email": "employee06@example.com",
+  "name": "Demo Employee 06",
+  "status": "active",
+  "photo": "ok"
+ },
+ {
+  "id": "E-0007",
+  "email": "employee07@example.com",
+  "name": "Demo Employee 07",
+  "status": "active",
+  "photo": "ok"
+ },
+ {
+  "id": "E-0008",
+  "email": "employee08@example.com",
+  "name": "Demo Employee 08",
+  "status": "active",
+  "photo": "ok"
+ },
+ {
+  "id": "E-0009",
+  "email": "employee09@example.com",
+  "name": "Demo Employee 09",
+  "status": "active",
+  "photo": "ok"
+ },
+ {
+  "id": "E-0010",
+  "email": "employee10@example.com",
+  "name": "Demo Employee 10",
+  "status": "active",
+  "photo": "ok"
+ },
+ {
+  "id": "E-0011",
+  "email": "employee11@example.com",
+  "name": "Demo Employee 11",
+  "status": "active",
+  "photo": "ok"
+ },
+ {
+  "id": "E-0012",
+  "email": "employee12@example.com",
+  "name": "Demo Employee 12",
+  "status": "active",
+  "photo": "ok"
+ },
+ {
+  "id": "E-0013",
+  "email": "employee13@example.com",
+  "name": "Demo Employee 13",
+  "status": "active",
+  "photo": "ok"
+ },
+ {
+  "id": "E-0014",
+  "email": "employee14@example.com",
+  "name": "Demo Employee 14",
+  "status": "active",
+  "photo": "ok"
+ },
+ {
+  "id": "E-0015",
+  "email": "employee15@example.com",
+  "name": "Demo Employee 15",
+  "status": "active",
+  "photo": "ok"
+ },
+ {
+  "id": "E-0016",
+  "email": "employee16@example.com",
+  "name": "Demo Employee 16",
+  "status": "active",
+  "photo": "ok"
+ },
+ {
+  "id": "E-0017",
+  "email": "employee17@example.com",
+  "name": "Demo Employee 17",
+  "status": "active",
+  "photo": "blurred"
+ },
+ {
+  "id": "E-0018",
+  "email": "employee18@example.com",
+  "name": "Demo Employee 18",
+  "status": "left",
+  "photo": "ok"
+ },
+ {
+  "id": "E-0019",
+  "email": "employee19@example.com",
+  "name": "Demo Employee 19",
+  "status": "active",
+  "photo": "ok"
+ },
+ {
+  "id": "E-0020",
+  "email": "employee20@example.com",
+  "name": "Demo Employee 20",
+  "status": "active",
+  "photo": "ok"
+ }
+]

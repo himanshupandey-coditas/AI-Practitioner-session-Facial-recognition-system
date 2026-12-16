@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block body %}
+<h1>People</h1><p>Consent links are personal. Share each only with that person.</p>
+<section><table><tr><th>ID</th><th>Name</th><th>Type</th><th>Interview</th><th>Photo</th><th>Consent</th><th>Template</th><th>Link</th><th>Invite code</th></tr>
+{% for p, code in people %}<tr><td>{{ p.code }}</td><td>{{ p.name }}</td><td>{{ p.type }}{{ ' (inactive)' if not p.active }}{{ ' (cancelled)' if p.cancelled }}</td><td>{% if p.interview_date %}{{ p.interview_date.strftime('%d %b') }} {{ p.slot.strftime('%H:%M') }}{% endif %}</td><td>{{ p.photo_flag }}</td><td>{{ p.consent }}</td><td>{{ 'yes' if p.template else 'no' }}</td><td><a href="/consent/{{ p.link_token }}">open</a></td><td><small>{{ code or '' }}</small></td></tr>{% endfor %}</table></section>
+{% endblock %}

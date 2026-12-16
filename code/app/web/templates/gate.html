@@ -1,0 +1,23 @@
+{% extends "base.html" %}{% block body %}
+<h1>Gate monitor</h1>
+<div class="grid">{% for l in lanes %}<div class="card">Lane {{ l.id }}<div class="big">{{ l.state }}</div><a href="/screen/{{ l.id }}" target="_blank">Gate screen</a></div>{% endfor %}</div>
+<section><h2>Needs attention</h2><table><tr><th>Time</th><th>Lane</th><th>Reason</th><th>Person</th><th>Action</th></tr>
+{% for i in items %}<tr><td>{{ i.created_at.astimezone(now.tzinfo).strftime('%H:%M:%S') }}</td><td>{{ i.lane }}</td><td>{{ i.reason.replace('_',' ') }}</td><td>{{ i.person_code or 'Unknown' }}</td><td>
+{% if i.status=='pending' %}Waiting for admin approval. {{ i.guard }} asks to admit {{ i.override_code }}: {{ i.override_reason }}
+  {% if user.role=='admin' %}<form method="post" action="/gate/approve"><input type="hidden" name="csrf_token" value="{{ csrf }}"><input type="hidden" name="item" value="{{ i.id }}"><button>Approve and open</button></form>{% endif %}
+{% elif i.reason not in ['tailgating','inactive_employee'] and user.role=='guard' %}
+  <form method="post" action="/gate/override"><input type="hidden" name="csrf_token" value="{{ csrf }}"><input type="hidden" name="item" value="{{ i.id }}">
+  <input name="code" value="{{ i.person_code or '' }}" placeholder="Person ID" required aria-label="Person ID">
+  <input name="reason" placeholder="Reason" required aria-label="Reason">
+  <label><input type="checkbox" name="id_checked" value="true" required> Photo ID checked</label><button>Ask admin to approve</button></form>
+{% endif %}
+<form method="post" action="/gate/close"><input type="hidden" name="csrf_token" value="{{ csrf }}"><input type="hidden" name="item" value="{{ i.id }}"><button>{{ 'Acknowledge' if i.reason=='tailgating' else 'Keep closed' }}</button></form>
+</td></tr>{% else %}<tr><td colspan="5">Nothing waiting</td></tr>{% endfor %}</table></section>
+{% if user.role=='guard' %}
+<section><h2>Entry without face scanning</h2><form method="post" action="/gate/entry"><input type="hidden" name="csrf_token" value="{{ csrf }}">
+<select name="lane" aria-label="Lane">{% for l in lanes %}<option value="{{ l.id }}">Lane {{ l.id }}</option>{% endfor %}</select>
+<input name="credential" placeholder="Employee ID or invite code" size="36" required aria-label="Employee ID or invite code">
+<label><input type="checkbox" name="id_checked" value="true" required> Photo ID checked</label><button>Check and admit</button></form></section>
+{% endif %}
+<section><h2>Latest attempts</h2><table><tr><th>Time</th><th>Lane</th><th>Person</th><th>Result</th><th>Reason</th></tr>{% for r in latest %}<tr><td>{{ r.time }}</td><td>{{ r.lane }}</td><td>{{ r.person }}</td><td>{{ r.result }}</td><td>{{ r.reason.replace('_',' ') }}</td></tr>{% endfor %}</table></section>
+{% endblock %}

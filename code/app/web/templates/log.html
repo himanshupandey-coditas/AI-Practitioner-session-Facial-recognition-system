@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block body %}
+<h1>Entry log</h1>
+<section><form>
+<input type="date" name="day" value="{{ day }}" aria-label="Date">
+<select name="person_type" aria-label="Person type"><option value="">All types</option>{% for t in ['employee','candidate'] %}<option {{ 'selected' if t==person_type }}>{{ t }}</option>{% endfor %}</select>
+<select name="result" aria-label="Result"><option value="">All results</option>{% for t in ['admitted','refused'] %}<option {{ 'selected' if t==result }}>{{ t }}</option>{% endfor %}</select>
+<input name="search" value="{{ search }}" placeholder="Person ID" aria-label="Person ID">
+<button>Apply</button> <a href="/log.csv?{{ query }}">Export CSV</a></form></section>
+<section><table><tr>{% for c in columns %}<th>{{ c.replace('_',' ') }}</th>{% endfor %}</tr>
+{% for r in rows %}<tr>{% for c in columns %}<td>{{ r[c] }}</td>{% endfor %}</tr>{% else %}<tr><td colspan="9">No attempts</td></tr>{% endfor %}</table></section>
+{% endblock %}

@@ -1,0 +1,202 @@
+[
+ {
+  "id": "C-0001",
+  "email": "candidate01@example.com",
+  "name": "Demo Candidate 01",
+  "interview_date": "2027-02-15",
+  "slot": "09:30",
+  "panel": "Quality assurance",
+  "cancelled": false,
+  "photo": "ok"
+ },
+ {
+  "id": "C-0002",
+  "email": "candidate02@example.com",
+  "name": "Demo Candidate 02",
+  "interview_date": "2027-02-15",
+  "slot": "10:30",
+  "panel": "Support and operations",
+  "cancelled": false,
+  "photo": "ok"
+ },
+ {
+  "id": "C-0003",
+  "email": "candidate03@example.com",
+  "name": "Demo Candidate 03",
+  "interview_date": "2027-02-15",
+  "slot": "11:30",
+  "panel": "Engineering",
+  "cancelled": false,
+  "photo": "ok"
+ },
+ {
+  "id": "C-0004",
+  "email": "candidate04@example.com",
+  "name": "Demo Candidate 04",
+  "interview_date": "2027-02-15",
+  "slot": "12:30",
+  "panel": "Quality assurance",
+  "cancelled": false,
+  "photo": "ok"
+ },
+ {
+  "id": "C-0005",
+  "email": "candidate05@example.com",
+  "name": "Demo Candidate 05",
+  "interview_date": "2027-02-15",
+  "slot": "13:30",
+  "panel": "Support and operations",
+  "cancelled": false,
+  "photo": "ok"
+ },
+ {
+  "id": "C-0006",
+  "email": "candidate06@example.com",
+  "name": "Demo Candidate 06",
+  "interview_date": "2027-02-15",
+  "slot": "14:30",
+  "panel": "Engineering",
+  "cancelled": false,
+  "photo": "ok"
+ },
+ {
+  "id": "C-0007",
+  "email": "candidate07@example.com",
+  "name": "Demo Candidate 07",
+  "interview_date": "2027-02-15",
+  "slot": "15:30",
+  "panel": "Quality assurance",
+  "cancelled": false,
+  "photo": "ok"
+ },
+ {
+  "id": "C-0008",
+  "email": "candidate08@example.com",
+  "name": "Demo Candidate 08",
+  "interview_date": "2027-02-15",
+  "slot": "16:30",
+  "panel": "Support and operations",
+  "cancelled": false,
+  "photo": "ok"
+ },
+ {
+  "id": "C-0009",
+  "email": "candidate09@example.com",
+  "name": "Demo Candidate 09",
+  "interview_date": "2027-02-15",
+  "slot": "09:30",
+  "panel": "Engineering",
+  "cancelled": false,
+  "photo": "ok"
+ },
+ {
+  "id": "C-0010",
+  "email": "candidate10@example.com",
+  "name": "Demo Candidate 10",
+  "interview_date": "2027-02-15",
+  "slot": "10:30",
+  "panel": "Quality assurance",
+  "cancelled": false,
+  "photo": "ok"
+ },
+ {
+  "id": "C-0011",
+  "email": "candidate11@example.com",
+  "name": "Demo Candidate 11",
+  "interview_date": "2027-02-15",
+  "slot": "11:30",
+  "panel": "Support and operations",
+  "cancelled": false,
+  "photo": "covered"
+ },
+ {
+  "id": "C-0012",
+  "email": "candidate12@example.com",
+  "name": "Demo Candidate 12",
+  "interview_date": "2027-02-15",
+  "slot": "12:30",
+  "panel": "Engineering",
+  "cancelled": false,
+  "photo": "multiple_faces"
+ },
+ {
+  "id": "C-0013",
+  "email": "candidate13@example.com",
+  "name": "Demo Candidate 13",
+  "interview_date": "2027-02-15",
+  "slot": "13:30",
+  "panel": "Quality assurance",
+  "cancelled": true,
+  "photo": "ok"
+ },
+ {
+  "id": "C-0014",
+  "email": "employee05@example.com",
+  "name": "Demo Candidate 14",
+  "interview_date": "2027-02-15",
+  "slot": "14:30",
+  "panel": "Support and operations",
+  "cancelled": false,
+  "photo": "ok"
+ },
+ {
+  "id": "C-0015",
+  "email": "candidate15@example.com",
+  "name": "Demo Candidate 15",
+  "interview_date": "2027-02-16",
+  "slot": "15:30",
+  "panel": "Engineering",
+  "cancelled": false,
+  "photo": "ok"
+ },
+ {
+  "id": "C-0016",
+  "email": "candidate16@example.com",
+  "name": "Demo Candidate 16",
+  "interview_date": "2027-02-16",
+  "slot": "16:30",
+  "panel": "Quality assurance",
+  "cancelled": false,
+  "photo": "ok"
+ },
+ {
+  "id": "C-0017",
+  "email": "candidate17@example.com",
+  "name": "Demo Candidate 17",
+  "interview_date": "2027-02-16",
+  "slot": "09:30",
+  "panel": "Support and operations",
+  "cancelled": false,
+  "photo": "ok"
+ },
+ {
+  "id": "C-0018",
+  "email": "candidate18@example.com",
+  "name": "Demo Candidate 18",
+  "interview_date": "2027-02-16",
+  "slot": "10:30",
+  "panel": "Engineering",
+  "cancelled": false,
+  "photo": "ok"
+ },
+ {
+  "id": "C-0019",
+  "email": "candidate19@example.com",
+  "name": "Demo Candidate 19",
+  "interview_date": "2027-02-15",
+  "slot": "11:30",
+  "panel": "Quality assurance",
+  "cancelled": false,
+  "photo": "ok"
+ },
+ {
+  "id": "C-0020",
+  "email": "candidate20@example.com",
+  "name": "Demo Candidate 20",
+  "interview_date": "2027-02-15",
+  "slot": "12:30",
+  "panel": "Support and operations",
+  "cancelled": false,
+  "photo": "ok"
+ }
+]

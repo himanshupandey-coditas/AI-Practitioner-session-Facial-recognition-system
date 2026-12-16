@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block body %}
+<h1>Exceptions</h1>
+{% if user.role=='admin' %}<p><a href="/exceptions.csv">Export CSV</a></p>{% endif %}
+<section><h2>Follow-up queue</h2><table><tr><th>Time</th><th>Lane</th><th>Reason</th><th>Person</th><th>Status</th><th>Guard</th><th>Approver</th></tr>
+{% for i in items %}<tr><td>{{ i.created_at.astimezone(now.tzinfo).strftime('%d %b %H:%M') }}</td><td>{{ i.lane }}</td><td>{{ i.reason.replace('_',' ') }}</td><td>{{ i.override_code or i.person_code or 'Unknown' }}</td><td>{{ i.status }}</td><td>{{ i.guard or '' }}</td><td>{{ i.approver or '' }}</td></tr>{% else %}<tr><td colspan="7">None</td></tr>{% endfor %}</table></section>
+<section><h2>Photos to fix</h2><table>{% for p in photos %}<tr><td>{{ p.code }}</td><td>{{ p.photo_flag.replace('_',' ') }}</td></tr>{% else %}<tr><td>None</td></tr>{% endfor %}</table></section>
+{% endblock %}

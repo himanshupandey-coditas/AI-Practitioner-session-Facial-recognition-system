@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FaceGate{% block title %}{% endblock %}</title>
+<style>
+body{margin:0;font-family:system-ui,sans-serif;background:#F4F6F9;color:#15202B}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:12px 24px;background:#fff;border-bottom:1px solid #D9DEE5}
+nav a{margin-right:14px;color:#1F4FD8;text-decoration:none;font-weight:600}
+main{padding:20px 24px}
+section,.card{background:#fff;border:1px solid #D9DEE5;border-radius:10px;padding:16px;margin-bottom:16px;overflow-x:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.big{font-size:30px;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid #D9DEE5;vertical-align:top}
+input,select,button{font:inherit;padding:6px 10px;margin:2px}
+button{background:#1F4FD8;color:#fff;border:0;border-radius:6px;cursor:pointer}
+.flash{background:#E8F0FF;padding:10px 24px}.alert{background:#FDECEA;padding:10px 24px}
+.bar{background:#1F4FD8;height:12px;border-radius:4px}
+</style>
+{% block head %}{% endblock %}
+</head>
+<body>
+<header>
+  <strong>FaceGate</strong>
+  {% if user %}
+  <nav>
+    {% if user.role in ['admin','recruiter'] %}<a href="/dashboard">Dashboard</a><a href="/log">Entry log</a><a href="/notices">Arrivals</a>{% endif %}
+    {% if user.role in ['admin','guard'] %}<a href="/gate">Gate monitor</a><a href="/exceptions">Exceptions</a><a href="/simulator">Simulator</a>{% endif %}
+    {% if user.role == 'admin' %}<a href="/admin">Admin</a><a href="/admin/people">People</a>{% endif %}
+  </nav>
+  <form method="post" action="/logout"><input type="hidden" name="csrf_token" value="{{ csrf }}">{{ user.username }} <button>Sign out</button></form>
+  {% endif %}
+  <small>{% if demo %}Demo clock: {% endif %}{{ now.strftime('%d %b %Y %H:%M') }} IST</small>
+</header>
+{% if flash %}<div class="flash" role="status">{{ flash }}</div>{% endif %}
+{% for a in alerts %}<div class="alert" role="alert">{{ a }}</div>{% endfor %}
+<main>{% block body %}{% endblock %}</main>
+</body>
+</html>

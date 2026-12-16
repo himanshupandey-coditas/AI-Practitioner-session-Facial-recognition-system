@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block body %}
+<h1>Gate simulator</h1>
+<p>Stands in for the camera and barrier. No face data is used.</p>
+<section><h2>Someone looks at the camera</h2><form method="post" action="/simulator/attempt"><input type="hidden" name="csrf_token" value="{{ csrf }}">
+<p><label>Lane <select name="lane">{% for l in lanes %}<option>{{ l.id }}</option>{% endfor %}</select></label>
+<label>Person <select name="person"><option value="">A stranger</option>{% for p in people %}<option value="{{ p.code }}">{{ p.code }} {{ p.name }}</option>{% endfor %}</select></label>
+<label>Camera sees <select name="kind"><option value="live">A live person</option><option value="printed_photo">A printed photo</option><option value="phone_photo">A photo on a phone</option><option value="phone_video">A video on a phone</option></select></label></p>
+<p><label>Match score <input name="score" type="number" step="0.01" min="0" max="1" value="0.96"></label>
+<label>Also resembles <select name="lookalike"><option value="">Nobody</option>{% for p in people %}<option value="{{ p.code }}">{{ p.code }}</option>{% endfor %}</select></label>
+<label>with score <input name="lookalike_score" type="number" step="0.01" min="0" max="1" value="0.93"></label></p><button>Scan</button></form></section>
+<section><h2>Barrier</h2><table>{% for l in lanes %}<tr><td>Lane {{ l.id }}: <strong>{{ l.state }}</strong></td><td>
+<form method="post" action="/simulator/walk" style="display:inline"><input type="hidden" name="csrf_token" value="{{ csrf }}"><input type="hidden" name="lane" value="{{ l.id }}"><button name="people" value="1">One person walks through</button><button name="people" value="2">Two people walk through</button></form>
+<form method="post" action="/simulator/signal" style="display:inline"><input type="hidden" name="csrf_token" value="{{ csrf }}"><input type="hidden" name="lane" value="{{ l.id }}"><button name="action" value="fire_alarm">Fire alarm</button><button name="action" value="power_loss">Power loss</button><button name="action" value="restore">Restore</button><button name="action" value="exit">Exit</button></form></td></tr>{% endfor %}</table></section>
+{% endblock %}

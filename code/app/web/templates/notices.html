@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block body %}
+<h1>Arrivals</h1>
+<section><h2>Arrival notices</h2><table>{% for n in items %}<tr><td>{{ n.at.strftime('%d %b %H:%M') }}</td><td>{{ n.message }}</td></tr>{% else %}<tr><td>None yet</td></tr>{% endfor %}</table></section>
+<section><h2>Not arrived after their slot</h2><table><tr><th>ID</th><th>Name</th><th>Slot</th><th>Panel</th></tr>{% for p in noshows %}<tr><td>{{ p.code }}</td><td>{{ p.name }}</td><td>{{ p.slot.strftime('%H:%M') }}</td><td>{{ p.panel }}</td></tr>{% else %}<tr><td colspan="4">Nobody is overdue</td></tr>{% endfor %}</table></section>
+{% endblock %}

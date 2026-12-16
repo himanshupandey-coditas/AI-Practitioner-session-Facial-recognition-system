@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block body %}
+<h1>Drive dashboard</h1>
+<form><label>Date <input type="date" name="day" value="{{ day }}"></label><button>Show</button> <a href="/summary.csv?day={{ day }}">Export summary CSV</a></form>
+<div class="grid">
+<div class="card">Admitted<div class="big">{{ data.admitted }}</div>{% if user.role=='admin' %}{{ data.employees }} employees · {% endif %}{{ data.candidates }} candidates</div>
+<div class="card">Candidates arrived<div class="big">{{ data.arrived }} / {{ data.expected }}</div>{{ data.noshows|length }} missed their slot</div>
+<div class="card">Refused attempts<div class="big">{{ data.refused }}</div>of {{ data.attempts }} attempts</div>
+<div class="card">Approved overrides<div class="big">{{ data.overrides }}</div>included in admitted</div>
+</div>
+<section><h2>Admitted by hour</h2><table>{% for hour, n in data.hourly %}<tr><td style="width:80px">{{ '%02d:00'|format(hour) }}</td><td><div class="bar" style="width:{{ 100*n/(data.hourly|map(attribute=1)|max) }}%"></div></td><td style="width:40px">{{ n }}</td></tr>{% else %}<tr><td>No entries</td></tr>{% endfor %}</table></section>
+<section><h2>Why attempts were refused</h2><table>{% for reason, n in data.reasons %}<tr><td>{{ reason.replace('_',' ') }}</td><td>{{ n }}</td></tr>{% else %}<tr><td>No refusals</td></tr>{% endfor %}</table></section>
+<section><h2>Candidates by interview panel</h2><table><tr><th>Panel</th><th>Expected</th><th>Arrived</th></tr>{% for name, p in data.panels.items() %}<tr><td>{{ name }}</td><td>{{ p.expected }}</td><td>{{ p.arrived }}</td></tr>{% endfor %}</table></section>
+{% endblock %}
