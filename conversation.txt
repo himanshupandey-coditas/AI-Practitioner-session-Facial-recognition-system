@@ -1,0 +1,137 @@
+Claude conversation export
+Model: Claude Sonnet 5.5
+Project: AI Practitioner session
+Date: 8 December 2026 (Asia/Calcutta)
+Note: Rebuilt from the conversation, as no session log file was available. Messages are
+reproduced as written; tool inputs and outputs are shortened. Hidden system content is
+not included. Local folder paths and private links were removed before publishing.
+
+> Consider yourself as a product manager trying to solve a problem in an organization which is
+  conducting recruitment drive for a month where candidates come to office everyday for
+  interviews. The situation is such that the same entrance is used for employees and candidates
+  and the temporary ID and access provisioning cannot be done because of huge number of people.
+  Product manager decided to onboard a facial recognition tool which will read the faces of
+  people, checks in HRMS database and identify them as employees or look for the database where
+  job applicants are registered and look for their photos and match it with the image captured
+  by the camera at the door. Anyone other than employee or candidate should not be able to enter
+  and the gate should not open for them. You are a product manager and is designing a product
+  specification, high level roadmap, UI screens for displaying the reports. Create a product
+  summary and some flow diagram.
+
+⏺ I'll put together a product spec with the summary, flow diagrams and roadmap, plus mockups of
+  the reporting screens. First I'm checking your folder for anything I should build on.
+
+⏺ Claude Docs - guide(topic.instructions)
+  ⎿  Docs instructions loaded
+
+⏺ ToolSearch(artifact type tools)
+  ⎿  Tools loaded
+
+⏺ List directory(Practitioner)
+  ⎿  Empty folder
+
+⏺ Claude Docs - batch(create "FaceGate: Product Spec for Recruitment Drive Entry Access")
+  ⎿  Outline created with 8 sections
+
+⏺ The outline is up here: FaceGate: Product Spec. Now I'm checking India's privacy rules
+  for biometrics and the diagram format.
+
+⏺ Claude Docs - guide(topic.index)
+  ⎿  Guide loaded
+
+⏺ Claude Docs - guide(topic.diagram)
+  ⎿  Guide loaded
+
+⏺ Web Search("DPDP Rules 2025 facial recognition biometric employees consent compliance deadline 2027")
+  ⎿  9 results; core DPDP obligations scheduled for 13 May 2027
+
+⏺ Artifacts - list_types
+  ⎿  8 types, including Docs and Design
+
+⏺ Web Fetch(https://ksandk.com/data-protection-and-data-privacy/facial-recognition-technology-india-business-compliance/)
+  ⎿  Consent, SPDI Rules, DPDP dates, retention and alternatives
+
+⏺ Claude Docs - update(Product summary; Goals, metrics and scope)
+  ⎿  2 sections written
+
+⏺ Claude Docs - batch(3 diagrams: system and data flow, entry decision, candidate enrolment)
+  ⎿  Published
+
+⏺ Summary, goals and flow diagrams are in. Now writing the requirements and privacy sections.
+
+⏺ Claude Docs - update(Functional requirements)
+  ⎿  Written
+
+⏺ Claude Docs - update(Non-functional requirements and privacy)
+  ⎿  Written
+
+⏺ ToolSearch(document read and file publish tools)
+  ⎿  Tools loaded
+
+⏺ Artifacts - create_from_type(Design, "FaceGate Reporting Screens")
+  ⎿  Canvas created
+
+⏺ Now the reporting screens: four mockups with sample data.
+
+⏺ Bash(generate 4 screen files and canvas layout)
+  ⎿  5 files written
+
+⏺ Artifacts - publish_files(4 screens + canvas.json)
+  ⎿  Published
+
+⏺ Bash(increase screen height to fit content)
+  ⎿  Updated
+
+⏺ Artifacts - publish_files(4 screens + canvas.json)
+  ⎿  Published
+
+⏺ Claude Docs - batch(roadmap diagram; Reporting screens; Roadmap; Risks and open questions)
+  ⎿  Written
+
+⏺ Checking the diagrams as they render.
+
+⏺ Claude Docs - read(screenshots of 4 diagrams)
+  ⎿  All 4 rendered without errors
+
+⏺ I've written up FaceGate (a working name) as a product spec and mocked up four reporting
+  screens with sample data:
+
+  - FaceGate product spec: product summary,
+    goals, system, entry and enrolment flow diagrams, requirements, privacy, roadmap and risks
+  - Reporting screens: drive dashboard,
+    guard's gate monitor, entry log and exceptions queue
+
+  I made these product calls beyond your brief, so check them before presenting:
+
+  - Candidate access: candidates get in only on their interview day, within a time window.
+  - Guard fallback: a guard can verify and admit someone who is in either database, with a
+    logged reason. This covers failed matches and people who don't consent to face scanning.
+  - Gate hardware: a camera alone can't stop a second person following through, so I assumed a
+    one-person turnstile or flap barrier.
+  - Safety: the gate stays closed if FaceGate fails, but releases on a fire alarm or power loss.
+  - Timeline and location: I assumed an office in India and a drive from 15 February to
+    14 March 2027. Please replace these with your actual details.
+  - Targets: the accuracy, speed and data retention figures are proposals to validate in the
+    pilot.
+
+  Legal sign-off on consent should come before any photos are processed. Until 13 May 2027,
+  India's SPDI Rules treat biometric information as sensitive personal data, and require
+  written consent before collecting it.
+
+  Your Practitioner folder was empty and I haven't added anything to it. You can export the spec
+  to Word or PDF from the document. If you tell me the peak arrivals per hour, I can work out
+  how many gate lanes you need.
+
+> create a downloadable conversation.txt exactly like the claude codes export command would do.
+
+⏺ I'll check for this session's log, so the export comes from the real record rather than my
+  recollection.
+
+⏺ Bash(look for session transcript logs)
+  ⎿  No log files found
+
+⏺ Bash(check configured log location)
+  ⎿  Not set
+
+⏺ Write(conversation.txt)
+  ⎿  File created

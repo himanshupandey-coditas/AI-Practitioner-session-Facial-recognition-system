@@ -1,2 +1,13 @@
 # AI-Practitioner-session-Facial-recognition-system
-This is an assignment for AI practitioner session
+
+This is an assignment for AI practitioner session.
+
+**FaceGate** (working name) is a product specification for face-recognition entry during a month-long recruitment drive. Employees and that day's candidates get in; nobody else does.
+
+| File | Contents |
+| --- | --- |
+| [Product spec](docs/product-spec.md) | Summary, goals, flow diagrams, requirements, privacy, roadmap and risks |
+| [Reporting screens](screens/README.md) | Drive dashboard, gate monitor, entry log and exceptions, with sample data |
+| [Conversation export](conversation.txt) | The prompt and the steps Claude took |
+
+Prepared with Claude.
